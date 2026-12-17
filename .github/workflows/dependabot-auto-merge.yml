@@ -1,42 +1,97 @@
 name: dependabot-auto-merge
-on: pull_request_target
+on: pull_request
 
 permissions:
-  pull-requests: write
-  contents: write
+  contents: read
 
 jobs:
-  dependabot:
+  # On pull_request this file is read from the PR's merge commit, so an update
+  # that changes it (e.g. a fetch-metadata bump) would run the new action with
+  # the write token of the merge job, including any `pre:` step. This job holds
+  # no write permission and runs no third-party action: it compares this file
+  # between the PR base and the merge commit, both fixed for this run, and the
+  # merge job is skipped when they differ. Such updates are merged by hand.
+  guard:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: ${{ github.actor == 'dependabot[bot]' }}
+    outputs:
+      unchanged: ${{ steps.compare.outputs.unchanged }}
     steps:
+      - name: Compare this workflow with the base branch
+        id: compare
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          RUN_SHA: ${{ github.sha }}
+          FILE: .github/workflows/dependabot-auto-merge.yml
+        run: |
+          set -euo pipefail
+          base=$(gh api "repos/$REPO/contents/$FILE?ref=$BASE_SHA" --jq .sha)
+          now=$(gh api "repos/$REPO/contents/$FILE?ref=$RUN_SHA" --jq .sha)
+          if [ -n "$base" ] && [ "$base" = "$now" ]; then
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::This update changes $FILE; merge it manually after review."
+            echo "unchanged=false" >> "$GITHUB_OUTPUT"
+          fi
 
+  dependabot:
+    needs: guard
+    if: ${{ needs.guard.outputs.unchanged == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    steps:
       - name: Dependabot metadata
         id: metadata
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
 
-      - name: Wait for Test workflow to succeed
-        uses: lewagon/wait-on-check-action@369769072fe522a3a8a85c03c96af1e5242a1994 # v1.9.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          check-name: test
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          wait-interval: 20
-          allowed-conclusions: success
-
-      - name: Auto-merge Dependabot PRs for semver-minor updates
-        if: ${{steps.metadata.outputs.update-type == 'version-update:semver-minor'}}
-        run: gh pr merge --auto --squash "$PR_URL"
+      # Gate auto-merge on the test suite passing, then merge.
+      #
+      # main has NO required status checks, so nothing on the branch keeps an
+      # untested update out. We gate here instead: wait until every test
+      # workflow run on this PR's head SHA has finished, and only merge if all
+      # of them succeeded. test.yml runs on pull_request (and on push to main
+      # only), so a pull_request run must be among them: it tests the PR merged
+      # with main.
+      # Only semver-minor and semver-patch updates are auto-merged; majors
+      # require manual review.
+      - name: Auto-merge minor/patch updates after tests pass
+        if: ${{ contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.metadata.outputs.update-type) }}
         env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-
-      - name: Auto-merge Dependabot PRs for semver-patch updates
-        if: ${{steps.metadata.outputs.update-type == 'version-update:semver-patch'}}
-        run: gh pr merge --auto --squash "$PR_URL"
-        env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          set -euo pipefail
+          ok=false
+          for _ in $(seq 1 40); do
+            runs=$(gh run list --repo "$REPO" --workflow test.yml --commit "$HEAD_SHA" \
+                     --limit 100 --json status,conclusion,event)
+            total=$(printf '%s' "$runs" | jq 'length')
+            pending=$(printf '%s' "$runs" | jq '[.[] | select(.status != "completed")] | length')
+            pr_runs=$(printf '%s' "$runs" | jq '[.[] | select(.event == "pull_request")] | length')
+            if [ "$pr_runs" -gt 0 ] && [ "$pending" -eq 0 ]; then
+              failed=$(printf '%s' "$runs" | jq '[.[] | select(.conclusion != "success")] | length')
+              [ "$failed" -eq 0 ] && ok=true
+              break
+            fi
+            echo "waiting for test suite (runs=${total}, pending=${pending})…"
+            sleep 30
+          done
+          if [ "$ok" != "true" ]; then
+            echo "::error::Test suite did not pass for ${HEAD_SHA}; not auto-merging."
+            exit 1
+          fi
+          # --match-head-commit refuses the merge if Dependabot rebased the PR
+          # after we validated HEAD_SHA, so we never merge an untested head.
+          # Squash, the only merge method this repository allows.
+          gh pr merge --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
