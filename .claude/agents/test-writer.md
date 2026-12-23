@@ -8,7 +8,7 @@ Generate comprehensive tests for MCP tools with focus on:
 - Tool invocation and response validation
 - Cache behavior and TTL testing
 - Error handling and edge cases
-- Web scraping accuracy (cheerio selectors)
+- Web scraping accuracy (css-select selectors)
 - GitHub API integration (rate limits, errors)
 
 ## Context
@@ -21,7 +21,7 @@ This is the Livewire Flux MCP server with 4 tools:
 
 The server uses:
 - `@modelcontextprotocol/sdk` for MCP protocol
-- `cheerio` for HTML parsing
+- `htmlparser2`, `css-select` and `domutils` for HTML parsing
 - `node-fetch` for HTTP requests
 - `SimpleCache` class with 24-hour TTL
 

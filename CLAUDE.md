@@ -23,7 +23,7 @@ The project consists of a single main file (`index.js`) that implements:
 - **Four MCP tools** (see below)
 - **Version-aware host routing**: `getBaseUrl(version)` returns `https://fluxui.dev` (v2, default) or `https://v1.fluxui.dev` (v1)
 - **Pro-tier awareness**: `getProComponents()` scrapes `fluxui.dev/pricing` with a hardcoded fallback set so the listing's `tier` filter still works offline
-- **Web scraping**: Uses cheerio to parse HTML content from fluxui.dev
+- **Web scraping**: Uses htmlparser2, css-select and domutils to parse HTML content from fluxui.dev
 - **Content extraction**: Intelligently extracts documentation content from the website
 
 ## MCP Tools
@@ -80,5 +80,7 @@ refused without `--force`.
 ## Dependencies
 
 - `@modelcontextprotocol/sdk`: Core MCP functionality
-- `cheerio`: HTML parsing and content extraction
-- Native `fetch` (Node 20+): HTTP requests to documentation sites
+- `htmlparser2`: HTML parsing
+- `css-select`: CSS selector queries on the parsed document
+- `domutils`: Text, attribute and sibling access
+- Native `fetch` (Node 20.19+): HTTP requests to documentation sites

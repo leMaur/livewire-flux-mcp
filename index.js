@@ -6,7 +6,9 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
-import * as cheerio from 'cheerio';
+import { is, selectAll, selectOne } from 'css-select';
+import { getAttributeValue, nextElementSibling, textContent } from 'domutils';
+import { parseDocument } from 'htmlparser2';
 import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -95,13 +97,12 @@ function normalizeLinkLabel(text) {
 // Pull `/layouts/{name}` links out of any Flux page. Layout links live in the global
 // nav, so any page carries them — which is what makes the fallback below possible.
 function parseLayoutLinks(html, baseUrl) {
-  const $ = cheerio.load(html);
   const absolutePrefix = `${baseUrl}/layouts/`;
   const links = [];
 
-  $('a').each((i, el) => {
-    const href = $(el).attr('href');
-    if (!href) return;
+  for (const el of selectAll('a', parseDocument(html))) {
+    const href = getAttributeValue(el, 'href');
+    if (!href) continue;
 
     let path = null;
     if (href.startsWith(absolutePrefix)) {
@@ -109,14 +110,14 @@ function parseLayoutLinks(html, baseUrl) {
     } else if (href.startsWith('/layouts/')) {
       path = href.slice('/layouts/'.length);
     }
-    if (!path) return;
+    if (!path) continue;
 
     path = path.split(/[#?]/)[0].replace(/\/+$/, '');
-    const name = normalizeLinkLabel($(el).text());
-    if (!path || !name || links.some((link) => link.path === path)) return;
+    const name = normalizeLinkLabel(textContent(el));
+    if (!path || !name || links.some((link) => link.path === path)) continue;
 
     links.push({ name, href, path });
-  });
+  }
 
   return links;
 }
@@ -412,40 +413,41 @@ export class FluxDocumentationServer {
           throw new Error(`Invalid HTML response body for ${url}`);
         }
 
-        const $ = cheerio.load(html);
+        const doc = parseDocument(html);
         const isProComponent = html.includes('Flux Pro component');
-        const content = $('main, .prose, .documentation, .content').first();
-        let text = '';
-
-        if (content.length > 0) {
-          text = content.text().trim();
-        } else {
-          text = $('body').text().trim();
-        }
+        // The parser does not add a missing <body>, so fall back to the whole document.
+        const content =
+          selectOne('main, .prose, .documentation, .content', doc) ?? selectOne('body', doc) ?? doc;
+        const text = textContent(content).trim();
 
         let referenceText = '';
         if (component || layout) {
-          const referenceSection = $('#reference, h2:contains("Reference"), h3:contains("Reference")').next();
-          if (referenceSection.length > 0) {
-            referenceText = referenceSection.text().trim();
+          const referenceSections = selectAll(
+            '#reference, h2:contains("Reference"), h3:contains("Reference")',
+            doc
+          )
+            .map((el) => nextElementSibling(el))
+            .filter((el) => el !== null);
+
+          if (referenceSections.length > 0) {
+            referenceText = textContent(referenceSections).trim();
           } else {
-            $('h1, h2, h3, h4').each((i, el) => {
-              const headingText = $(el).text().toLowerCase();
-              if (headingText.includes('reference')) {
-                let nextElement = $(el).next();
-                let sectionContent = '';
+            for (const heading of selectAll('h1, h2, h3, h4', doc)) {
+              if (!textContent(heading).toLowerCase().includes('reference')) continue;
 
-                while (nextElement.length > 0 && !nextElement.is('h1, h2, h3, h4')) {
-                  sectionContent += nextElement.text().trim() + '\n';
-                  nextElement = nextElement.next();
-                }
+              let nextElement = nextElementSibling(heading);
+              let sectionContent = '';
 
-                if (sectionContent.trim()) {
-                  referenceText = sectionContent.trim();
-                  return false;
-                }
+              while (nextElement && !is(nextElement, 'h1, h2, h3, h4')) {
+                sectionContent += textContent(nextElement).trim() + '\n';
+                nextElement = nextElementSibling(nextElement);
               }
-            });
+
+              if (sectionContent.trim()) {
+                referenceText = sectionContent.trim();
+                break;
+              }
+            }
           }
         }
 
@@ -491,11 +493,10 @@ export class FluxDocumentationServer {
           throw new Error(`Invalid HTML response body for ${baseUrl}/components`);
         }
 
-        const $ = cheerio.load(html);
         const links = [];
-        $('a').each((i, el) => {
-          const href = $(el).attr('href');
-          const text = $(el).text().trim();
+        for (const el of selectAll('a', parseDocument(html))) {
+          const href = getAttributeValue(el, 'href');
+          const text = textContent(el).trim();
           let path = null;
 
           if (href && href.startsWith(componentPrefix)) {
@@ -511,7 +512,7 @@ export class FluxDocumentationServer {
               path,
             });
           }
-        });
+        }
 
         if (version === 'v1') {
           const componentsList = links
@@ -570,7 +571,7 @@ export class FluxDocumentationServer {
           throw new Error('Invalid HTML response body for pricing page');
         }
 
-        const pageText = cheerio.load(html).text();
+        const pageText = textContent(parseDocument(html));
         if (typeof pageText !== 'string') {
           throw new Error('Invalid pricing page text content');
         }
