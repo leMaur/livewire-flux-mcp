@@ -2,6 +2,22 @@
 
 All notable changes to `livewire-flux-mcp` will be documented in this file.
 
+## 2.3.11 - 2026-12-23
+
+Security maintenance release. The four MCP tools, their signatures, and their output on the Flux documentation pages are the same as in 2.3.10.
+
+### Security
+
+- Replaced `cheerio` with `htmlparser2`, `css-select` and `domutils`. The latest `cheerio` release pins `parse5` 7 (GHSA-wp8c-jm64-5g84) and `domutils` 3 (GHSA-qx47-vpjg-465w), so a fresh install could not resolve the patched versions. `parse5` is no longer a dependency, and `domutils` is now 4.1.2 or later.
+- Fresh installs now resolve `css-what` 8.1.0 or later (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff).
+
+### Changed
+
+- The minimum Node.js version is now 20.19.0 (was 20), as the new parsing packages require it.
+- Development and CI now run on Node.js 26.
+
+**Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.3.10...2.3.11
+
 ## 2.3.10 - 2026-11-03
 
 Security maintenance release. No functional changes: the four MCP tools, their signatures, and their behaviour are identical to 2.3.9.
@@ -32,11 +48,11 @@ Security maintenance release. No functional changes: the four MCP tools, their s
 
 ### What's Changed
 
-* docs: update CHANGELOG for 2.3.7 by @github-actions[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/82
-* chore(deps): Bump lewagon/wait-on-check-action from 1.9.0 to 1.9.1 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/83
-* chore(deps-dev): Bump npm-check-updates from 23.0.1 to 23.1.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/85
-* chore(deps): Bump fast-uri from 3.1.5 to 3.1.7 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/86
-* chore(deps): Bump qs from 6.15.3 to 6.16.0 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/87
+* docs: update CHANGELOG for 2.3.7 by @github-actions\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/82
+* chore(deps): Bump lewagon/wait-on-check-action from 1.9.0 to 1.9.1 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/83
+* chore(deps-dev): Bump npm-check-updates from 23.0.1 to 23.1.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/85
+* chore(deps): Bump fast-uri from 3.1.5 to 3.1.7 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/86
+* chore(deps): Bump qs from 6.15.3 to 6.16.0 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/87
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.3.7...2.3.8
 
@@ -76,23 +92,23 @@ Metadata and documentation release. No functional changes: the four MCP tools, t
 
 ### What's Changed
 
-* docs: update CHANGELOG for 2.3.3 by @github-actions[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/57
-* chore(deps-dev): Bump npm-check-updates from 22.2.0 to 22.2.1 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/58
-* chore(deps): Bump hono from 4.12.18 to 4.12.23 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/59
-* chore(deps): Bump actions/checkout from 6.0.2 to 6.0.3 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/60
-* chore(deps-dev): Bump npm-check-updates from 22.2.1 to 22.2.2 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/61
-* chore(deps): Bump lewagon/wait-on-check-action from 1.7.0 to 1.8.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/62
-* chore(deps-dev): Bump npm-check-updates from 22.2.2 to 22.2.3 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/63
+* docs: update CHANGELOG for 2.3.3 by @github-actions\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/57
+* chore(deps-dev): Bump npm-check-updates from 22.2.0 to 22.2.1 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/58
+* chore(deps): Bump hono from 4.12.18 to 4.12.23 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/59
+* chore(deps): Bump actions/checkout from 6.0.2 to 6.0.3 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/60
+* chore(deps-dev): Bump npm-check-updates from 22.2.1 to 22.2.2 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/61
+* chore(deps): Bump lewagon/wait-on-check-action from 1.7.0 to 1.8.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/62
+* chore(deps-dev): Bump npm-check-updates from 22.2.2 to 22.2.3 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/63
 * ci: set persist-credentials: false on checkout steps by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/64
-* chore(deps): Bump the npm_and_yarn group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/65
-* chore(deps): Bump actions/checkout from 6.0.3 to 7.0.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/66
-* chore(deps-dev): Bump npm-check-updates from 22.2.3 to 22.2.7 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/67
-* chore(deps): Bump lewagon/wait-on-check-action from 1.8.0 to 1.8.1 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/68
-* chore(deps): Bump body-parser from 2.2.2 to 2.3.0 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/71
-* chore(deps): Bump the npm_and_yarn group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/72
-* chore(deps): Bump actions/checkout from 7.0.0 to 7.0.1 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/73
-* chore(deps): Bump @modelcontextprotocol/sdk from 1.29.0 to 1.30.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/74
-* chore(deps): Bump ip-address from 10.2.0 to 10.4.0 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/75
+* chore(deps): Bump the npm_and_yarn group across 1 directory with 2 updates by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/65
+* chore(deps): Bump actions/checkout from 6.0.3 to 7.0.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/66
+* chore(deps-dev): Bump npm-check-updates from 22.2.3 to 22.2.7 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/67
+* chore(deps): Bump lewagon/wait-on-check-action from 1.8.0 to 1.8.1 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/68
+* chore(deps): Bump body-parser from 2.2.2 to 2.3.0 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/71
+* chore(deps): Bump the npm_and_yarn group across 1 directory with 2 updates by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/72
+* chore(deps): Bump actions/checkout from 7.0.0 to 7.0.1 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/73
+* chore(deps): Bump @modelcontextprotocol/sdk from 1.29.0 to 1.30.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/74
+* chore(deps): Bump ip-address from 10.2.0 to 10.4.0 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/75
 * fix: source layout names from the site nav when /layouts 404s by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/76
 * docs: add per-agent MCP setup instructions by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/77
 * feat: ship Flux AI guideline, skill and subagent with an installer by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/78
@@ -103,12 +119,12 @@ Metadata and documentation release. No functional changes: the four MCP tools, t
 
 ### What's Changed
 
-* docs: update CHANGELOG for 2.3.2 by @github-actions[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/55
-* chore(deps): Bump qs from 6.15.1 to 6.15.2 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/56
+* docs: update CHANGELOG for 2.3.2 by @github-actions\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/55
+* chore(deps): Bump qs from 6.15.1 to 6.15.2 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/56
 
 ### New Contributors
 
-* @github-actions[bot] made their first contribution in https://github.com/leMaur/livewire-flux-mcp/pull/55
+* @github-actions\[bot\] made their first contribution in https://github.com/leMaur/livewire-flux-mcp/pull/55
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.3.2...2.3.3
 
@@ -116,8 +132,8 @@ Metadata and documentation release. No functional changes: the four MCP tools, t
 
 ### What's Changed
 
-* chore(deps): Bump peter-evans/create-pull-request from 7.0.11 to 8.1.1 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/54
-* chore(deps): Bump lewagon/wait-on-check-action from 1.3.4 to 1.7.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/53
+* chore(deps): Bump peter-evans/create-pull-request from 7.0.11 to 8.1.1 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/54
+* chore(deps): Bump lewagon/wait-on-check-action from 1.3.4 to 1.7.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/53
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.3.1...2.3.2
 
@@ -171,11 +187,11 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump hono from 4.12.12 to 4.12.14 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/39
-* chore(deps): Bump npm-check-updates from 20.0.0 to 20.0.2 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/40
-* chore(deps): Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/41
-* chore(deps): Bump hono from 4.12.14 to 4.12.18 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/42
-* chore(deps): Bump fast-uri from 3.1.0 to 3.1.2 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/43
+* chore(deps): Bump hono from 4.12.12 to 4.12.14 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/39
+* chore(deps): Bump npm-check-updates from 20.0.0 to 20.0.2 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/40
+* chore(deps): Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/41
+* chore(deps): Bump hono from 4.12.14 to 4.12.18 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/42
+* chore(deps): Bump fast-uri from 3.1.0 to 3.1.2 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/43
 * test+ci: real tests against index.js, gated by new Test workflow by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/44
 * deps: drop node-fetch, move npm-check-updates to dev, declare engines by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/45
 * harden: timeout + User-Agent + optional GITHUB_TOKEN + isError on errors by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/46
@@ -187,9 +203,9 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 ### What's Changed
 
 * fix: resolve CodeQL incomplete-url-substring-sanitization alerts by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/33
-* chore(deps): Bump @modelcontextprotocol/sdk from 1.27.1 to 1.28.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/36
-* chore(deps): Bump @modelcontextprotocol/sdk from 1.28.0 to 1.29.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/38
-* chore(deps): Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/34
+* chore(deps): Bump @modelcontextprotocol/sdk from 1.27.1 to 1.28.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/36
+* chore(deps): Bump @modelcontextprotocol/sdk from 1.28.0 to 1.29.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/38
+* chore(deps): Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/34
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.1.16...2.1.17
 
@@ -211,9 +227,9 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump @modelcontextprotocol/sdk from 1.26.0 to 1.27.1 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/28
-* chore(deps): Bump npm-check-updates from 19.4.1 to 19.6.2 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/29
-* chore(deps): Bump hono from 4.12.1 to 4.12.2 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/27
+* chore(deps): Bump @modelcontextprotocol/sdk from 1.26.0 to 1.27.1 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/28
+* chore(deps): Bump npm-check-updates from 19.4.1 to 19.6.2 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/29
+* chore(deps): Bump hono from 4.12.1 to 4.12.2 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/27
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.1.12...2.1.13
 
@@ -221,8 +237,8 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump npm-check-updates from 19.3.2 to 19.4.1 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/25
-* chore(deps): Bump the npm_and_yarn group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/26
+* chore(deps): Bump npm-check-updates from 19.3.2 to 19.4.1 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/25
+* chore(deps): Bump the npm_and_yarn group across 1 directory with 2 updates by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/26
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.1.11...2.1.12
 
@@ -230,7 +246,7 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump qs from 6.14.1 to 6.14.2 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/23
+* chore(deps): Bump qs from 6.14.1 to 6.14.2 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/23
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.1.10...2.1.11
 
@@ -238,8 +254,8 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump hono from 4.11.4 to 4.11.7 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/20
-* chore(deps): Bump npm-check-updates from 19.3.1 to 19.3.2 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/21
+* chore(deps): Bump hono from 4.11.4 to 4.11.7 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/20
+* chore(deps): Bump npm-check-updates from 19.3.1 to 19.3.2 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/21
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.1.9...2.1.10
 
@@ -247,7 +263,7 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump @modelcontextprotocol/sdk from 1.25.2 to 1.25.3 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/19
+* chore(deps): Bump @modelcontextprotocol/sdk from 1.25.2 to 1.25.3 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/19
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.1.8...2.1.9
 
@@ -255,7 +271,7 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump @modelcontextprotocol/sdk from 1.25.2 to 1.25.3 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/19
+* chore(deps): Bump @modelcontextprotocol/sdk from 1.25.2 to 1.25.3 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/19
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.1.7...2.1.8
 
@@ -263,8 +279,8 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/17
-* chore(deps): Bump hono from 4.11.3 to 4.11.4 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/18
+* chore(deps): Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/17
+* chore(deps): Bump hono from 4.11.3 to 4.11.4 in the npm_and_yarn group across 1 directory by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/18
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.1.6...2.1.7
 
@@ -276,10 +292,10 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/8
-* chore(deps): Bump actions/setup-node from 5 to 6 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/9
-* chore(deps): Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/10
-* chore(deps): Bump @modelcontextprotocol/sdk from 0.4.0 to 1.24.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/11
+* chore(deps): Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/8
+* chore(deps): Bump actions/setup-node from 5 to 6 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/9
+* chore(deps): Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/10
+* chore(deps): Bump @modelcontextprotocol/sdk from 0.4.0 to 1.24.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/11
 * Update GitHub Actions workflow for publishing package by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/12
 * Implement OIDC authentication for npm publishing by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/13
 * Refactor publish workflow to remove OIDC steps by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/14
@@ -318,10 +334,10 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 ### What's Changed
 
-* chore(deps): Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/8
-* chore(deps): Bump actions/setup-node from 5 to 6 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/9
-* chore(deps): Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/10
-* chore(deps): Bump @modelcontextprotocol/sdk from 0.4.0 to 1.24.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/11
+* chore(deps): Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/8
+* chore(deps): Bump actions/setup-node from 5 to 6 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/9
+* chore(deps): Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/10
+* chore(deps): Bump @modelcontextprotocol/sdk from 0.4.0 to 1.24.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/11
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/2.0.1...2.1.0
 
@@ -362,21 +378,21 @@ The published package payload is byte-identical to what `v2.2.0` was supposed to
 
 * Update MCP server to use components URL structure and enhance reference section support by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/1
 * Add changelog with GitHub releases and project templates by @leMaur in https://github.com/leMaur/livewire-flux-mcp/pull/2
-* Bump dependabot/fetch-metadata from 2.0.0 to 2.4.0 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/4
-* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot[bot] in https://github.com/leMaur/livewire-flux-mcp/pull/3
+* Bump dependabot/fetch-metadata from 2.0.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/4
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot\[bot\] in https://github.com/leMaur/livewire-flux-mcp/pull/3
 
 ### New Contributors
 
 * @leMaur made their first contribution in https://github.com/leMaur/livewire-flux-mcp/pull/1
-* @dependabot[bot] made their first contribution in https://github.com/leMaur/livewire-flux-mcp/pull/4
+* @dependabot\[bot\] made their first contribution in https://github.com/leMaur/livewire-flux-mcp/pull/4
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/1.0.1...1.1.0
 
-## [1.0.1] - 2025-08-01
+## \[1.0.1\] - 2025-08-01
 
 **Full Changelog**: https://github.com/leMaur/livewire-flux-mcp/compare/1.0.0...1.0.1
 
-## [1.0.0] - 2025-08-01
+## \[1.0.0\] - 2025-08-01
 
 Initial release
 
