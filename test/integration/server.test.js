@@ -99,6 +99,55 @@ describe('FluxDocumentationServer integration', () => {
         /Failed to fetch documentation:.*boom/
       );
     });
+
+    const docsText = async (html) => {
+      const server = buildServer(mock.fn(async () => okText(html)));
+      const result = await server.fetchFluxDocs('button', undefined, undefined);
+      return result.content[0].text;
+    };
+
+    test('falls back to the body, without head text, when there is no content element', async () => {
+      const text = await docsText(
+        '<html><head><title>Page title</title></head><body><p>Body text</p></body></html>'
+      );
+
+      assert.match(text, /Body text/);
+      assert.doesNotMatch(text, /Page title/);
+    });
+
+    test('falls back to the whole document when there is no body tag', async () => {
+      const text = await docsText('<div>Hello <b>world</b></div>');
+
+      assert.match(text, /Hello world/);
+    });
+
+    test('uses the first content element in document order', async () => {
+      const text = await docsText('<div class="content">First</div><main>Second</main>');
+
+      assert.match(text, /First/);
+      assert.doesNotMatch(text, /Second/);
+    });
+
+    test('extracts the element after a Reference heading', async () => {
+      const text = await docsText(
+        '<main><h2>Reference</h2><table><tr><td>variant</td></tr></table><p>After</p></main>'
+      );
+
+      assert.match(text, /--- REFERENCE SECTION ---\n\nvariant\n/);
+    });
+
+    test('collects siblings up to the next heading when no Reference heading matches exactly', async () => {
+      const text = await docsText(
+        '<main><h4>reference</h4><h2>API reference</h2><p>One</p><p>Two</p><h2>Next</h2><p>Three</p></main>'
+      );
+
+      assert.match(text, /--- REFERENCE SECTION ---\n\nOne\nTwo\n/);
+      assert.doesNotMatch(text.split('--- REFERENCE SECTION ---')[1], /Three/);
+    });
+
+    test('decodes HTML entities', async () => {
+      assert.match(await docsText('<main>&lt;flux:button&gt; &amp; more</main>'), /<flux:button> & more/);
+    });
   });
 
   describe('listFluxComponents', () => {

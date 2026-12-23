@@ -51,16 +51,15 @@
     "CHANGELOG.md"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "cheerio": "^1.2.0"
+    "css-select": "^7.0.0",
+    "domutils": "^4.1.2",
+    "htmlparser2": "^12.0.0"
   },
   "devDependencies": {
     "npm-check-updates": "^23.1.1"
-  },
-  "overrides": {
-    "css-what": "^8.1.0"
   }
 }
